@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillSwap – Peer Skill Exchange &amp; Time-Credit Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Desktop Collapsible Left Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar Navigation">
+      <button
+        type="button"
+        id="sidebar-collapse-btn"
+        class="sidebar-edge-toggle"
+        aria-label="Collapse sidebar"
+        aria-expanded="true"
+        title="Collapse sidebar"
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+
+      <div class="sidebar-header">
+        <button type="button" class="brand-lockup" id="brand-home-btn" aria-label="Go to Overview">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 3h5v5" />
+              <path d="M8 21H3v-5" />
+              <path d="M21 3l-7 7" />
+              <path d="M3 21l7-7" />
+              <circle cx="12" cy="12" r="2.2" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">SkillSwap</span>
+            <span class="brand-tag">Peer Learning</span>
+          </span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main Menu">
+        <div class="nav-group-label">Menu</div>
+
+        <button type="button" class="sidebar-item active" data-view="overview" data-tooltip="Overview" aria-label="Overview">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          </span>
+          <span class="nav-label">Overview</span>
+        </button>
+
+        <button type="button" class="sidebar-item" data-view="marketplace" data-tooltip="Explore Skills" aria-label="Explore Skills">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <span class="nav-label">Explore Skills</span>
+          <span class="nav-badge" id="nav-count-marketplace">0</span>
+        </button>
+
+        <button type="button" class="sidebar-item" data-view="sessions" data-tooltip="My Sessions" aria-label="My Sessions">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
+          </span>
+          <span class="nav-label">My Sessions</span>
+          <span class="nav-badge" id="nav-count-sessions">0</span>
+        </button>
+
+        <button type="button" class="sidebar-item" data-view="calendar" data-tooltip="Calendar" aria-label="Calendar">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </span>
+          <span class="nav-label">Calendar</span>
+        </button>
+
+        <div class="nav-group-label">Account</div>
+
+        <button type="button" class="sidebar-item" data-view="wallet" data-tooltip="Wallet" aria-label="Wallet">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+          </span>
+          <span class="nav-label">Wallet</span>
+          <span class="nav-badge" id="nav-count-wallet">0</span>
+        </button>
+
+        <button type="button" class="sidebar-item" data-view="mentor" data-tooltip="Mentor Desk" aria-label="Mentor Desk">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </span>
+          <span class="nav-label">Mentor Desk</span>
+          <span class="nav-badge" id="nav-count-mentor">0</span>
+        </button>
+
+        <button type="button" class="sidebar-item" data-view="leaderboard" data-tooltip="Leaderboard" aria-label="Leaderboard">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          </span>
+          <span class="nav-label">Leaderboard</span>
+        </button>
+
+        <button type="button" class="sidebar-item" data-view="settings" data-tooltip="Settings" aria-label="Settings">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </span>
+          <span class="nav-label">Settings</span>
+        </button>
+      </nav>
+
+      <!-- Demo Account Switcher -->
+      <div class="sidebar-footer">
+        <div class="sidebar-member-box" id="sidebar-member-box" data-tooltip="Switch Demo Account">
+          <div class="member-label-row">
+            <button type="button" class="member-avatar-btn" id="sidebar-avatar-trigger" aria-label="Expand sidebar to switch demo member">
+              <span class="member-avatar-sm" id="sidebar-member-avatar">AM</span>
+            </button>
+            <div class="member-meta-col">
+              <label for="member-select" class="member-switch-label">Active Member</label>
+              <select id="member-select" class="sidebar-select" aria-label="Switch active demo member"></select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="workspace-col">
+      <!-- Clean Top Header (no backdrop-filter stacking trap) -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="page-heading-group">
+            <div class="breadcrumb" id="topbar-breadcrumb">SkillSwap / Overview</div>
+            <h1 class="topbar-title" id="topbar-title">Overview</h1>
+          </div>
+          <span class="roll-badge" id="roll-no-badge">Student Roll No. 2601040055</span>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-search">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <label for="global-search-input" class="sr-only">Quick search skills or mentors</label>
+            <input id="global-search-input" type="search" class="topbar-search-input" placeholder="Find a skill or mentor..." />
+          </div>
+
+          <button type="button" id="notif-btn" class="icon-btn notif-btn" aria-label="Open notifications" aria-expanded="false" aria-controls="notif-panel">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-dot" id="notif-count" hidden>0</span>
+          </button>
+
+          <button type="button" id="balance-chip" class="balance-chip" title="Open Credit Wallet (10 start + ledger sum)">
+            <span class="balance-dot" aria-hidden="true"></span>
+            <strong id="balance-chip-value">10 cr</strong>
+          </button>
+
+          <button type="button" id="reset-demo-btn" class="btn btn-outline-danger btn-sm desktop-only" title="Reset demo seed data">
+            Reset Demo
+          </button>
+
+          <div class="topbar-profile desktop-only" id="topbar-profile" title="Active demo member">
+            <span class="member-avatar-sm" id="topbar-member-avatar">AM</span>
+            <span class="topbar-member-name" id="topbar-member-name">Aarav Mehta</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main View Content -->
+      <main id="app-main" class="main-content" aria-live="polite"></main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <button type="button" class="bottom-nav-item" data-view="marketplace">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span>Explore</span>
+    </button>
+    <button type="button" class="bottom-nav-item" data-view="sessions">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
+      <span>Sessions</span>
+    </button>
+    <button type="button" class="bottom-nav-item" data-view="calendar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Calendar</span>
+    </button>
+    <button type="button" class="bottom-nav-item" data-view="wallet">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+      <span>Wallet</span>
+    </button>
+    <button type="button" class="bottom-nav-item" id="mobile-more-btn" aria-expanded="false" aria-controls="more-sheet">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+      <span>More</span>
+    </button>
+  </nav>
+
+  <!-- Mobile More Sheet (Portal under body) -->
+  <div id="more-sheet-backdrop" class="portal-backdrop" hidden></div>
+  <div id="more-sheet" class="more-sheet" hidden role="dialog" aria-modal="true" aria-label="More navigation">
+    <div class="sheet-header">
+      <h2 class="sheet-title">More &amp; Account</h2>
+      <button type="button" id="more-sheet-close" class="icon-btn" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="sheet-body">
+      <div class="field-group" style="margin-bottom:0.85rem;">
+        <label for="mobile-member-select" class="field-label">Switch Demo Member</label>
+        <select id="mobile-member-select" class="select-control"></select>
+      </div>
+      <div class="sheet-nav-list">
+        <button type="button" class="sheet-nav-btn" data-view="overview">Overview</button>
+        <button type="button" class="sheet-nav-btn" data-view="mentor">Mentor Desk</button>
+        <button type="button" class="sheet-nav-btn" data-view="leaderboard">Leaderboard</button>
+        <button type="button" class="sheet-nav-btn" data-view="settings">Settings</button>
+      </div>
+      <button type="button" id="mobile-reset-btn" class="btn btn-outline-danger" style="width:100%; margin-top:0.85rem;">Reset Demo Data</button>
+    </div>
+  </div>
+
+  <!-- Top-Level Portal Notification Panel (Never clipped by header/sidebar) -->
+  <div id="notif-backdrop" class="portal-backdrop notif-backdrop" hidden></div>
+  <section id="notif-panel" class="notif-panel" hidden role="dialog" aria-label="Notifications">
+    <div class="notif-panel-header">
+      <div class="notif-header-left">
+        <h2 class="notif-panel-title">Notifications</h2>
+        <span class="badge badge-navy" id="notif-unread-badge">0 unread</span>
+      </div>
+      <div class="notif-header-actions">
+        <button type="button" id="notif-mark-all-btn" class="btn-link">Mark all read</button>
+        <button type="button" id="notif-close-btn" class="icon-btn icon-btn-sm" aria-label="Close notifications">&times;</button>
+      </div>
+    </div>
+    <div id="notif-panel-list" class="notif-panel-list"></div>
+  </section>
+
+  <!-- Toast Stack -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- In-Page Modal -->
+  <div id="modal-backdrop" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog" id="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Confirm Action</h2>
+        <button type="button" id="modal-close-x" class="icon-btn" aria-label="Close dialog">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <script src="seed.js"></script>
+  <script src="store.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
